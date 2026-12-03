@@ -287,6 +287,35 @@
     color: var(--text);
     line-height: 1.35;
   }
+  .video-card {
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fffaf5;
+    margin-top: 10px;
+  }
+  .video-wrapper {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%;
+    height: 0;
+    background: #111827;
+  }
+  .video-wrapper iframe {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .video-footer {
+    padding: 9px 11px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
   @media print {
     body * { visibility: hidden; }
     #printArea, #printArea * { visibility: visible; }
@@ -412,6 +441,15 @@ const CLEAN_DEFAULT_DATA = {
       '11 नवम्बर 2026 को ग्राम अमरपुर में 108 श्री हनुमान चालीसा सामूहिक पाठ एवं प्रसाद वितरण का भव्य आयोजन श्रद्धापूर्वक संपन्न हुआ। इसकी झलकियां ऊपर फोटो गैलरी में देखी जा सकती हैं।',
       'यह एक निजी सामाजिक व धार्मिक सेवा पहल है। जो भी साथी इस विचार से जुड़ना या अपना सेवा-सहयोग देना चाहते हैं, उनका नाम सहयोगी सूची में सम्मान सहित जोड़ा जाएगा।'
     ],
+    videos: [
+      {
+        id: 'V1',
+        videoId: 'Ugm8prNLPmA',
+        title: '108 श्री हनुमान चालीसा सामूहिक पाठ — वीडियो झलक',
+        date: '11 नवम्बर 2026',
+        url: 'https://youtu.be/Ugm8prNLPmA'
+      }
+    ],
     photos: [
     {
         "id": "P1",
@@ -480,12 +518,18 @@ if (!state.sevadars || state.sevadars.length === 0) {
 if (!state.event) {
   state.event = JSON.parse(JSON.stringify(CLEAN_DEFAULT_DATA.event));
   stateUpdated = true;
-} else if (!state.event.photos || state.event.photos.length === 0) {
-  state.event.photos = [...CLEAN_DEFAULT_DATA.event.photos];
-  if (state.event.updates && state.event.updates.length === 1) {
-    state.event.updates = [...CLEAN_DEFAULT_DATA.event.updates];
+} else {
+  if (!state.event.photos || state.event.photos.length === 0) {
+    state.event.photos = [...CLEAN_DEFAULT_DATA.event.photos];
+    if (state.event.updates && state.event.updates.length === 1) {
+      state.event.updates = [...CLEAN_DEFAULT_DATA.event.updates];
+    }
+    stateUpdated = true;
   }
-  stateUpdated = true;
+  if (!state.event.videos || state.event.videos.length === 0) {
+    state.event.videos = [...CLEAN_DEFAULT_DATA.event.videos];
+    stateUpdated = true;
+  }
 }
 if (stateUpdated) {
   localStorage.setItem('amarpur_seva_db_v3', JSON.stringify(state));
@@ -700,6 +744,24 @@ function renderHome() {
       <button class="btn btn-primary btn-sm" style="margin-top:10px;" onclick="switchTab('event')">कार्यक्रम व सहयोगी सूची देखें →</button>
     </div>
 
+    ${(state.event.videos && state.event.videos.length > 0) ? `
+      <div class="card" style="border-color:#ea580c;">
+        <div class="card-title">
+          <span>🎥 सामूहिक पाठ वीडियो झलक</span>
+          <span class="badge badge-warn">${state.event.videos[0].date || '11 नवम्बर 2026'}</span>
+        </div>
+        <div class="video-card" style="margin-top:0;">
+          <div class="video-wrapper">
+            <iframe src="https://www.youtube.com/embed/${state.event.videos[0].videoId}?rel=0" title="${state.event.videos[0].title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+          </div>
+          <div class="video-footer">
+            <strong style="font-size:12.5px;">${state.event.videos[0].title}</strong>
+            <a href="${state.event.videos[0].url}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline" style="margin-top:0;text-decoration:none;">▶️ YouTube पर देखें</a>
+          </div>
+        </div>
+      </div>
+    ` : ''}
+
     ${(state.event.photos && state.event.photos.length > 0) ? `
       <div class="card">
         <div class="card-title">
@@ -790,6 +852,30 @@ function renderEvent() {
         </div>
       `).join('')}
     </div>
+
+    ${(state.event.videos && state.event.videos.length > 0) ? `
+      <div class="card" style="border-color:#c2410c;">
+        <div class="card-title">
+          <span>🎥 108 श्री हनुमान चालीसा पाठ — वीडियो</span>
+          <span class="badge badge-warn">11 नवम्बर 2026</span>
+        </div>
+        <p class="small-muted" style="margin-top:0;">यहीं से वीडियो चलाकर देखें या बड़ा देखने के लिए YouTube पर खोलें।</p>
+        ${state.event.videos.map(v => `
+          <div class="video-card">
+            <div class="video-wrapper">
+              <iframe src="https://www.youtube.com/embed/${v.videoId}?rel=0" title="${v.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <div class="video-footer">
+              <div>
+                <strong style="font-size:13px;">${v.title}</strong>
+                <div class="small-muted">${v.date || ''}</div>
+              </div>
+              <a href="${v.url}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline" style="margin-top:0;text-decoration:none;">▶️ YouTube पर खोलें</a>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    ` : ''}
 
     ${(state.event.photos && state.event.photos.length > 0) ? `
       <div class="card" style="border-color:#ea580c;">
@@ -1309,6 +1395,29 @@ function renderAdminManage() {
       </div>
 
       <div class="card">
+        <div class="card-title">🎥 कार्यक्रम वीडियो प्रबंधन (YouTube लिंक)</div>
+        <p class="small-muted" style="margin-top:0;">यहाँ नया YouTube वीडियो लिंक जोड़ सकते हैं या पुराने वीडियो हटा सकते हैं।</p>
+        <label>वीडियो का शीर्षक *</label>
+        <input type="text" id="newVideoTitle" placeholder="जैसे: श्री हनुमान चालीसा सामूहिक पाठ">
+        <label>YouTube वीडियो लिंक *</label>
+        <input type="url" id="newVideoUrl" placeholder="https://youtu.be/...">
+        <button class="btn btn-primary" onclick="addEventVideo()">+ वीडियो जोड़ें</button>
+        ${(state.event.videos && state.event.videos.length > 0) ? `
+          <div style="margin-top:12px;">
+            ${state.event.videos.map((v, i) => `
+              <div class="list-item row-between" style="align-items:center;">
+                <div>
+                  <strong style="font-size:12.5px;">🎥 ${v.title}</strong>
+                  <div class="small-muted">${v.url}</div>
+                </div>
+                <button class="btn btn-sm btn-danger" style="margin-top:0;" onclick="removeEventVideo(${i})">हटाएं</button>
+              </div>
+            `).join('')}
+          </div>
+        ` : ''}
+      </div>
+
+      <div class="card">
         <div class="card-title">📸 कार्यक्रम फोटो गैलरी प्रबंधन</div>
         <p class="small-muted" style="margin-top:0;">यहाँ से आप कार्यक्रम की नई फोटो जोड़ सकते हैं या किसी फोटो को हटा सकते हैं।</p>
         <label>फोटो का विवरण / शीर्षक *</label>
@@ -1522,6 +1631,45 @@ function addFinanceEntry() {
     serial, fdInfo
   });
   addLog(`वित्तीय एंट्री जोड़ी गई: ${title} (₹${amount})`);
+  render();
+}
+
+function extractYouTubeId(url) {
+  const regExp = /(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|v\/|shorts\/))([a-zA-Z0-9_-]{11})/;
+  const match = url.match(regExp);
+  return match ? match[1] : null;
+}
+
+function addEventVideo() {
+  const title = document.getElementById('newVideoTitle').value.trim();
+  const url = document.getElementById('newVideoUrl').value.trim();
+  if (!title || !url) {
+    alert('कृपया वीडियो का शीर्षक और YouTube लिंक दोनों लिखें!');
+    return;
+  }
+  const videoId = extractYouTubeId(url);
+  if (!videoId) {
+    alert('कृपया सही YouTube वीडियो लिंक पेस्ट करें!');
+    return;
+  }
+  if (!state.event.videos) state.event.videos = [];
+  state.event.videos.push({
+    id: 'V' + Date.now(),
+    videoId,
+    title,
+    date: new Date().toISOString().slice(0,10),
+    url: 'https://youtu.be/' + videoId
+  });
+  addLog(`कार्यक्रम गैलरी में नया YouTube वीडियो जोड़ा गया: ${title}`);
+  render();
+}
+
+function removeEventVideo(idx) {
+  if (!state.event.videos) return;
+  const removed = state.event.videos.splice(idx, 1);
+  if (removed.length > 0) {
+    addLog(`कार्यक्रम गैलरी से वीडियो हटाया गया: ${removed[0].title}`);
+  }
   render();
 }
 
