@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#c2410c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>अमरपुर सेवा परिवार • भक्ति • सेवा • सहयोग</title>
+<style>
+  :root {
+    --primary: #c2410c;
+    --primary-dark: #9a3412;
+    --primary-light: #ffedd5;
+    --accent: #b45309;
+    --bg: #fffaf5;
+    --card: #ffffff;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --border: #fed7aa;
+    --success: #15803d;
+    --success-bg: #dcfce7;
+    --danger: #b91c1c;
+    --danger-bg: #fee2e2;
+    --info: #1d4ed8;
+    --info-bg: #dbeafe;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding-bottom: 84px;
+    line-height: 1.5;
+  }
+  .app-header {
+    background: linear-gradient(135deg, #c2410c, #ea580c);
+    color: white;
+    padding: 14px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(194,65,12,0.25);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-title { font-size: 18px; font-weight: 800; margin: 0; letter-spacing: 0.2px; }
+  .brand-sub { font-size: 11.5px; opacity: 0.95; margin-top: 2px; font-weight: 500; }
+  .login-pill {
+    background: #fef08a;
+    color: #7c2d12;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 12.5px;
+    cursor: pointer;
+    white-space: nowrap;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+  }
+  .login-pill.logged-in {
+    background: #dcfce7;
+    color: #14532d;
+  }
+  .container { max-width: 640px; margin: 0 auto; padding: 14px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 15px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+  }
+  .card-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin: 0 0 10px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .disclaimer-box {
+    background: #fff7ed;
+    border-left: 4px solid var(--primary);
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    color: #7c2d12;
+    margin-bottom: 14px;
+  }
+  .badge {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 12px;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  .badge-success { background: var(--success-bg); color: var(--success); }
+  .badge-warn { background: #fef3c7; color: #92400e; }
+  .badge-danger { background: var(--danger-bg); color: var(--danger); }
+  .badge-info { background: var(--info-bg); color: var(--info); }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .stat-box {
+    background: #fff7ed;
+    border: 1px solid #fed7aa;
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
+  }
+  .stat-num { font-size: 20px; font-weight: 800; color: var(--primary-dark); }
+  .stat-lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .tile-btn {
+    background: #ffffff;
+    border: 1.5px solid #fed7aa;
+    border-radius: 12px;
+    padding: 14px 10px;
+    text-align: center;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 13.5px;
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  .tile-btn:active { background: var(--primary-light); transform: scale(0.98); }
+  .tile-icon { font-size: 24px; }
+  label { display: block; font-size: 13px; font-weight: 700; margin: 10px 0 4px; color: #374151; }
+  input, select, textarea {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1.5px solid #d1d5db;
+    border-radius: 10px;
+    font-size: 15px;
+    font-family: inherit;
+    background: #fff;
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(194,65,12,0.12);
+  }
+  .btn {
+    width: 100%;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    margin-top: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .btn-primary { background: var(--primary); color: white; }
+  .btn-primary:active { background: var(--primary-dark); }
+  .btn-success { background: var(--success); color: white; }
+  .btn-outline { background: white; color: var(--primary-dark); border: 1.5px solid var(--primary); }
+  .btn-danger { background: var(--danger); color: white; }
+  .btn-sm { width: auto; padding: 6px 11px; font-size: 12.5px; margin-top: 4px; border-radius: 8px; }
+  .list-item {
+    border-bottom: 1px solid #f3f4f6;
+    padding: 11px 0;
+  }
+  .list-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .row-between { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .bottom-nav {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: #ffffff;
+    border-top: 1.5px solid #fed7aa;
+    display: flex;
+    justify-content: space-around;
+    padding: 6px 4px;
+    z-index: 100;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+  }
+  .nav-item {
+    flex: 1;
+    border: none;
+    background: none;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 4px 2px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .nav-item.active { color: var(--primary); }
+  .nav-icon { font-size: 19px; }
+  .subtabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; }
+  .subtab {
+    padding: 7px 12px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: white;
+    font-size: 12.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    color: var(--text);
+  }
+  .subtab.active { background: var(--primary); color: white; border-color: var(--primary); }
+  .modal-backdrop {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 200;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: white;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 460px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 18px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+  }
+  .receipt-paper {
+    border: 2px dashed #9a3412;
+    background: #fffdf9;
+    padding: 16px;
+    border-radius: 10px;
+  }
+  .receipt-header { text-align: center; border-bottom: 1.5px solid #fed7aa; padding-bottom: 10px; margin-bottom: 12px; }
+  .receipt-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .receipt-table td { padding: 6px 4px; border-bottom: 1px solid #f3f4f6; vertical-align: top; }
+  .receipt-table td:first-child { color: #4b5563; width: 42%; }
+  .receipt-table td:last-child { font-weight: 700; color: #111827; }
+  .hidden { display: none !important; }
+  .small-muted { font-size: 12px; color: var(--muted); }
+  .empty-state {
+    text-align: center;
+    padding: 18px 12px;
+    background: #fff7ed;
+    border: 1px dashed #fdba74;
+    border-radius: 12px;
+    color: #7c2d12;
+  }
+  @media print {
+    body * { visibility: hidden; }
+    #printArea, #printArea * { visibility: visible; }
+    #printArea {
+      position: fixed;
+      left: 0; top: 0; width: 100%;
+      background: white;
+      padding: 20px;
+    }
+    .no-print { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div>
+    <div class="brand-title">🚩 अमरपुर सेवा परिवार</div>
+    <div class="brand-sub">भक्ति • सेवा • सहयोग | अमरपुर, प्रतापगढ़ (उ.प्र.)</div>
+  </div>
+  <button id="authToggleBtn" class="login-pill" onclick="openLoginModal()">व्यवस्थापक लॉगिन</button>
+</header>
+
+<main class="container" id="appMain"></main>
+
+<nav class="bottom-nav" id="bottomNav"></nav>
+
+<!-- Login / First-Time Admin Setup Modal -->
+<div class="modal-backdrop" id="loginModal">
+  <div class="modal-box" id="loginModalBody"></div>
+</div>
+
+<!-- Edit Family Modal -->
+<div class="modal-backdrop" id="editFamilyModal">
+  <div class="modal-box">
+    <div class="row-between">
+      <h3 style="margin:0;color:var(--primary-dark);">✏️ परिवार विवरण संशोधन</h3>
+      <button class="btn btn-sm btn-outline" onclick="closeModal('editFamilyModal')">✕ बंद करें</button>
+    </div>
+    <input type="hidden" id="editSerial">
+
+    <label>परिवार के मुखिया का नाम *</label>
+    <input type="text" id="editHead">
+
+    <label>बेटी का नाम *</label>
+    <input type="text" id="editDaughter">
+
+    <label>बेटी की जन्मतिथि *</label>
+    <input type="date" id="editDob">
+
+    <label>गांव का नाम *</label>
+    <input type="text" id="editVillage">
+
+    <label>राशन कार्ड श्रेणी *</label>
+    <select id="editRationCat">
+      <option value="AAY">अन्त्योदय (AAY)</option>
+      <option value="PHH">पात्र गृहस्थी (PHH)</option>
+    </select>
+
+    <label>राशन कार्ड संख्या *</label>
+    <input type="text" id="editRationNo">
+
+    <label>परिवार का मोबाइल नंबर</label>
+    <input type="tel" id="editMobile" maxlength="10">
+
+    <label>सत्यापन स्थिति *</label>
+    <select id="editStatus">
+      <option value="VERIFIED">दस्तावेज़ सत्यापित (VERIFIED)</option>
+      <option value="PENDING">सत्यापन लंबित (PENDING)</option>
+      <option value="REJECTED">अस्वीकृत (REJECTED)</option>
+    </select>
+
+    <button class="btn btn-primary" onclick="saveEditedFamily()">✓ संशोधन सुरक्षित करें</button>
+  </div>
+</div>
+
+<!-- Receipt Modal -->
+<div class="modal-backdrop" id="receiptModal">
+  <div class="modal-box">
+    <div class="row-between no-print" style="margin-bottom:10px;">
+      <strong style="color:var(--primary-dark);">🧾 पंजीकरण रसीद</strong>
+      <button class="btn btn-sm btn-outline" onclick="closeModal('receiptModal')">✕ बंद करें</button>
+    </div>
+    <div id="printArea"></div>
+    <button class="btn btn-primary no-print" onclick="window.print()">🖨️ रसीद प्रिंट करें / PDF सेव करें</button>
+  </div>
+</div>
+
+<script>
+const CLEAN_DEFAULT_DATA = {
+  year: 2027,
+  lastSeq: 0,
+  personalBudget: 50000,
+  members: [],
+  families: [],
+  lottery: null,
+  publicWinners: [],
+  finance: [],
+  event: {
+    title: 'श्री हनुमान जयंती महोत्सव',
+    date: 'चैत्र पूर्णिमा (तिथि शीघ्र घोषित होगी)',
+    venue: 'श्री हनुमान मंदिर परिसर, ग्राम अमरपुर, तहसील रानीगंज, प्रतापगढ़ (उ.प्र.)',
+    schedule: [
+      { time: 'प्रातः 07:00 बजे', name: 'सामूहिक श्री हनुमान चालीसा पाठ' },
+      { time: 'प्रातः 09:30 बजे', name: 'संगीतमय सुंदरकांड पाठ' },
+      { time: 'दोपहर 01:00 बजे', name: 'भजन-कीर्तन एवं संकीर्तन' },
+      { time: 'सायं 05:30 बजे', name: 'महाआरती, विशेष पूजा और प्रसाद वितरण' },
+      { time: 'सायं 07:00 बजे से', name: 'विशाल ग्रामीण भंडारा' }
+    ],
+    updates: [
+      'यह एक निजी सामाजिक व धार्मिक सेवा पहल है। जो भी साथी इस विचार से जुड़ना या अपना सेवा-सहयोग देना चाहते हैं, उनका नाम सहयोगी सूची में सम्मान सहित जोड़ा जाएगा।'
+    ]
+  },
+  sevadars: [],
+  notices: [
+    {
+      id: 'N1',
+      title: 'महत्वपूर्ण सूचना — निजी सामाजिक सेवा पहल',
+      date: 'अमरपुर सेवा परिवार',
+      body: 'अमरपुर सेवा परिवार पूर्णतः व्यक्तिगत धन से संचालित एक निजी सामाजिक एवं धार्मिक विचार व पहल है। यह कोई सरकारी योजना या औपचारिक समिति नहीं है। इसमें किसी से कोई चंदा नहीं लिया जाता, परंतु जो साथी इस विचार से जुड़कर अपना सेवा-सहयोग देना चाहते हैं, उनका नाम सहयोगी सूची में लिखा जाएगा।'
+    }
+  ],
+  contacts: [],
+  auditLogs: [
+    { time: new Date().toISOString().slice(0,10), actor: 'सिस्टम', action: 'अमरपुर सेवा परिवार पोर्टल प्रारंभ किया गया।' }
+  ]
+};
+
+let state = JSON.parse(localStorage.getItem('amarpur_seva_db_v3')) || CLEAN_DEFAULT_DATA;
+let currentUser = JSON.parse(sessionStorage.getItem('amarpur_current_user_v3')) || null;
+let activeTab = currentUser ? 'admin_dash' : 'home';
+let adminSubTab = 'finance';
+
+function saveState() {
+  localStorage.setItem('amarpur_seva_db_v3', JSON.stringify(state));
+}
+
+function addLog(action) {
+  const now = new Date();
+  const stamp = now.toISOString().slice(0,10) + ' ' + now.toTimeString().slice(0,5);
+  const actor = currentUser ? `${currentUser.name} (${currentUser.role === 'ADMIN' ? 'मुख्य संयोजक' : 'सहयोगी'})` : 'सिस्टम';
+  state.auditLogs.unshift({ time: stamp, actor, action });
+  saveState();
+}
+
+function calculateAge(dobStr) {
+  if (!dobStr) return 0;
+  const dob = new Date(dobStr);
+  const diff = Date.now() - dob.getTime();
+  const ageDate = new Date(diff);
+  return Math.max(0, Math.abs(ageDate.getUTCFullYear() - 1970));
+}
+
+function getMaturityDate(dobStr) {
+  const d = new Date(dobStr);
+  d.setFullYear(d.getFullYear() + 18);
+  return d.toISOString().slice(0,10);
+}
+
+function getSchemeLabelByDob(dobStr) {
+  const age = calculateAge(dobStr);
+  if (age >= 18) {
+    return {
+      age,
+      isAdult: true,
+      short: 'विवाह आर्थिक सहायता (₹25,000)',
+      detail: 'बेटी की आयु 18 वर्ष या अधिक है — कानूनी पात्रता व सत्यापन के बाद विवाह हेतु ₹25,000 सहायता।'
+    };
+  } else {
+    return {
+      age,
+      isAdult: false,
+      short: 'बालिका नामित Fixed Deposit (₹25,000)',
+      detail: `बेटी की आयु ${age} वर्ष (18 वर्ष से कम) है — बेटी के नाम ₹25,000 की FD बनेगी, जो 18 वर्ष पूरे होने पर (${getMaturityDate(dobStr)}) मूलधन व ब्याज सहित बेटी को मिलेगी।`
+    };
+  }
+}
+
+function openLoginModal() {
+  if (currentUser) {
+    if (confirm(`आप "${currentUser.name}" के रूप में लॉगिन हैं। क्या आप लॉगआउट करना चाहते हैं?`)) {
+      addLog('व्यवस्थापक पैनल से लॉगआउट हुए।');
+      currentUser = null;
+      sessionStorage.removeItem('amarpur_current_user_v3');
+      activeTab = 'home';
+      render();
+    }
+    return;
+  }
+
+  const box = document.getElementById('loginModalBody');
+  if (state.members.length === 0) {
+    box.innerHTML = `
+      <div class="row-between">
+        <h3 style="margin:0;color:var(--primary-dark);">🛡️ मुख्य व्यवस्थापक पंजीकरण</h3>
+        <button class="btn btn-sm btn-outline" onclick="closeModal('loginModal')">✕ बंद करें</button>
+      </div>
+      <div class="disclaimer-box" style="margin-top:8px;">
+        <strong>प्रथम बार सेटअप:</strong> इस ऐप में अभी कोई अनजान नंबर नहीं है। आप नीचे अपना नाम, अपना असली मोबाइल नंबर और अपना गुप्त <strong>4-अंकीय PIN</strong> बनाकर मुख्य व्यवस्थापक (Admin) बन सकते हैं।
+      </div>
+      <label>मुख्य व्यवस्थापक का पूरा नाम *</label>
+      <input type="text" id="setupAdminName" placeholder="अपना पूरा नाम लिखें">
+
+      <label>आपका मोबाइल नंबर (10 अंक) *</label>
+      <input type="tel" id="setupAdminPhone" maxlength="10" placeholder="अपना 10 अंकों का नंबर लिखें">
+
+      <label>अपना गुप्त 4-अंकीय PIN बनाएं *</label>
+      <input type="password" id="setupAdminPin" maxlength="4" inputmode="numeric" placeholder="कोई भी 4 अंक (जैसे 2580)">
+
+      <button class="btn btn-primary" onclick="completeFirstAdminSetup()">✓ खाता सुरक्षित करें और अंदर जाएं</button>
+    `;
+  } else {
+    box.innerHTML = `
+      <div class="row-between">
+        <h3 style="margin:0;color:var(--primary-dark);">🔐 व्यवस्थापक एवं सहयोगी लॉगिन</h3>
+        <button class="btn btn-sm btn-outline" onclick="closeModal('loginModal')">✕ बंद करें</button>
+      </div>
+      <p class="small-muted" style="margin-top:6px;">यह लॉगिन केवल मुख्य व्यवस्थापक और इस पहल से जुड़े अधिकृत सहयोगी साथियों के लिए है। आम ग्रामीण बिना लॉगिन ऐप देख सकते हैं।</p>
+
+      <label>पंजीकृत मोबाइल नंबर (10 अंक) *</label>
+      <input type="tel" id="loginPhone" maxlength="10" placeholder="अपना पंजीकृत मोबाइल नंबर लिखें">
+
+      <label>4-अंकीय गुप्त PIN दर्ज करें *</label>
+      <input type="password" id="loginPin" maxlength="4" inputmode="numeric" placeholder="अपना 4-अंकीय PIN डालें">
+
+      <button class="btn btn-primary" onclick="verifyPinLogin()">सत्यापित करें और लॉगिन करें</button>
+    `;
+  }
+  document.getElementById('loginModal').classList.add('open');
+}
+
+function completeFirstAdminSetup() {
+  const name = document.getElementById('setupAdminName').value.trim();
+  const phone = document.getElementById('setupAdminPhone').value.trim();
+  const pin = document.getElementById('setupAdminPin').value.trim();
+
+  if (!name || phone.length !== 10 || !/^\d{10}$/.test(phone)) {
+    alert('कृपया सही नाम और 10 अंकों का मोबाइल नंबर दर्ज करें!');
+    return;
+  }
+  if (pin.length !== 4 || !/^\d{4}$/.test(pin)) {
+    alert('कृपया 4 अंकों का गुप्त PIN बनाएं!');
+    return;
+  }
+
+  const adminObj = { id: 'M1', name, phone, pin, role: 'ADMIN', active: true };
+  state.members.push(adminObj);
+  state.contacts.push({ name, role: 'मुख्य संयोजक, अमरपुर सेवा परिवार', phone });
+  currentUser = adminObj;
+  sessionStorage.setItem('amarpur_current_user_v3', JSON.stringify(adminObj));
+  addLog(`मुख्य व्यवस्थापक खाता बनाया गया: ${name}`);
+  closeModal('loginModal');
+  activeTab = 'admin_dash';
+  render();
+}
+
+function verifyPinLogin() {
+  const phone = document.getElementById('loginPhone').value.trim();
+  const pin = document.getElementById('loginPin').value.trim();
+  const member = state.members.find(m => m.phone === phone && m.active);
+  if (!member) {
+    alert('यह मोबाइल नंबर अधिकृत सूची में नहीं है!');
+    return;
+  }
+  if (member.pin !== pin) {
+    alert('गलत PIN! कृपया अपना सही 4-अंकीय PIN दर्ज करें।');
+    return;
+  }
+  currentUser = member;
+  sessionStorage.setItem('amarpur_current_user_v3', JSON.stringify(member));
+  addLog('व्यवस्थापक पैनल में लॉगिन किया।');
+  closeModal('loginModal');
+  activeTab = 'admin_dash';
+  render();
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+
+function renderNav() {
+  const authBtn = document.getElementById('authToggleBtn');
+  if (currentUser) {
+    authBtn.textContent = `👤 ${currentUser.role === 'ADMIN' ? 'Admin' : 'सहयोगी'} (लॉगआउट)`;
+    authBtn.classList.add('logged-in');
+  } else {
+    authBtn.textContent = '🔐 व्यवस्थापक लॉगिन';
+    authBtn.classList.remove('logged-in');
+  }
+
+  const publicTabs = [
+    { id: 'home', icon: '🏠', label: 'होम' },
+    { id: 'event', icon: '🚩', label: 'कार्यक्रम/सहयोग' },
+    { id: 'rules', icon: '📜', label: 'नियम' },
+    { id: 'winners', icon: '🏆', label: 'चयनित सूची' },
+    { id: 'notices', icon: '📢', label: 'सूचना/संपर्क' }
+  ];
+
+  const adminTabs = [
+    { id: 'admin_dash', icon: '📊', label: 'डैशबोर्ड' },
+    { id: 'admin_reg', icon: '📝', label: 'पंजीकरण' },
+    { id: 'admin_lottery', icon: '🎲', label: 'लॉटरी' },
+    { id: 'admin_manage', icon: '💼', label: 'सहयोग/कोष' },
+    { id: 'home', icon: '👁️', label: 'ग्रामीण दृश्य' }
+  ];
+
+  const tabs = currentUser ? adminTabs : publicTabs;
+  document.getElementById('bottomNav').innerHTML = tabs.map(t => `
+    <button class="nav-item ${activeTab === t.id ? 'active' : ''}" onclick="switchTab('${t.id}')">
+      <span class="nav-icon">${t.icon}</span>
+      <span>${t.label}</span>
+    </button>
+  `).join('');
+}
+
+function switchTab(id) {
+  activeTab = id;
+  render();
+  window.scrollTo(0, 0);
+}
+
+// PUBLIC SCREENS
+function renderHome() {
+  const verifiedCount = state.families.filter(f => f.status === 'VERIFIED').length;
+  return `
+    <div class="disclaimer-box">
+      <strong>🙏 जय श्री राम | अमरपुर सेवा परिवार</strong><br>
+      यह उत्तर प्रदेश के प्रतापगढ़ जिले के <strong>ग्राम अमरपुर</strong> की एक निजी सामाजिक व धार्मिक सेवा पहल है। यह कोई सरकारी योजना या औपचारिक समिति नहीं है, और न ही इसमें किसी से सार्वजनिक चंदा लिया जाता है।<br>
+      <strong>🤝 जुड़ने का आमंत्रण:</strong> जो भी साथी इस विचार से जुड़ना या अपना सेवा-सहयोग देना चाहते हैं, उनका नाम सम्मानपूर्वक <strong>'सहयोगी परिवार'</strong> सूची में जोड़ा जाता है।
+    </div>
+
+    <div class="card" style="background:linear-gradient(135deg,#fff7ed,#ffedd5);">
+      <span class="badge badge-warn">धार्मिक एवं सामाजिक आयोजन</span>
+      <h3 style="margin:6px 0 4px;color:var(--primary-dark);">${state.event.title}</h3>
+      <div class="small-muted">📅 ${state.event.date}</div>
+      <div class="small-muted">📍 ${state.event.venue}</div>
+      <button class="btn btn-primary btn-sm" style="margin-top:10px;" onclick="switchTab('event')">कार्यक्रम व सहयोगी सूची देखें →</button>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:14px;">
+      <div class="tile-btn" onclick="switchTab('rules')">
+        <span class="tile-icon">📜</span>
+        <span>सहायता योजना नियम</span>
+      </div>
+      <div class="tile-btn" onclick="switchTab('winners')">
+        <span class="tile-icon">🏆</span>
+        <span>चयनित परिवार सूची</span>
+      </div>
+      <div class="tile-btn" onclick="switchTab('event')">
+        <span class="tile-icon">🤝</span>
+        <span>सहयोगी एवं सेवादार</span>
+      </div>
+      <div class="tile-btn" onclick="switchTab('notices')">
+        <span class="tile-icon">📞</span>
+        <span>सूचना एवं संपर्क</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📌 मुख्य बिंदु (एक नज़र में)</div>
+      <div class="grid-2">
+        <div class="stat-box">
+          <div class="stat-num">2 परिवार</div>
+          <div class="stat-lbl">प्रति वर्ष चयन</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">₹25,000</div>
+          <div class="stat-lbl">प्रति परिवार सहायता</div>
+        </div>
+      </div>
+      <p class="small-muted" style="margin:10px 0 0;">
+        • वर्तमान वर्ष (${state.year}) में कुल <strong>${verifiedCount}</strong> पात्र परिवारों के दस्तावेज़ सत्यापित किए जा चुके हैं।<br>
+        • आम ग्रामीणों के लिए ऐप से ऑनलाइन फॉर्म भरने का विकल्प नहीं है; पारदर्शिता हेतु पंजीकरण दस्तावेज़ जाँच के बाद किया जाता है।
+      </p>
+    </div>
+  `;
+}
+
+function renderEvent() {
+  return `
+    <div class="card">
+      <div class="card-title">🚩 ${state.event.title}</div>
+      <p style="margin:4px 0;"><strong>📅 तारीख एवं समय:</strong> ${state.event.date}</p>
+      <p style="margin:4px 0;"><strong>📍 स्थान:</strong> ${state.event.venue}</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🕉️ कार्यक्रम की क्रमवार रूपरेखा</div>
+      ${state.event.schedule.map(s => `
+        <div class="list-item row-between">
+          <strong>${s.name}</strong>
+          <span class="badge badge-warn">${s.time}</span>
+        </div>
+      `).join('')}
+    </div>
+
+    <div class="card" style="border-color:#15803d;">
+      <div class="card-title" style="color:#15803d;">🤝 विचार से जुड़े सहयोगी एवं सेवादार सूची</div>
+      <p class="small-muted" style="margin-top:0;">जो भी साथी इस सेवा विचार से जुड़ना या अपना सहयोग देना चाहते हैं, उनका नाम यहाँ सम्मान सहित दर्ज किया जाता है।</p>
+      ${state.sevadars.length === 0 ? `
+        <div class="empty-state">अभी सहयोगी एवं सेवादार साथियों के नाम जोड़े जा रहे हैं। जुड़ने के लिए संपर्क सूत्र पर बात करें।</div>
+      ` : state.sevadars.map((sv, idx) => `
+        <div class="list-item row-between">
+          <div>
+            <strong>${idx + 1}. ${sv.name}</strong>
+            <div class="small-muted">${sv.duty}</div>
+          </div>
+          <span class="badge badge-success">सहयोगी</span>
+        </div>
+      `).join('')}
+    </div>
+
+    <div class="card">
+      <div class="card-title">📸 कार्यक्रम अपडेट एवं सूचनाएं</div>
+      ${state.event.updates.map(u => `<div class="list-item">• ${u}</div>`).join('')}
+    </div>
+  `;
+}
+
+function renderRules() {
+  return `
+    <div class="card">
+      <div class="card-title">📜 गरीब परिवारों की बेटियों हेतु सहायता योजना</div>
+      <div class="list-item"><strong>1. वार्षिक चयन:</strong> प्रत्येक वर्ष पारदर्शी लॉटरी प्रणाली से <strong>2 अलग-अलग पात्र परिवार</strong> चुने जाएंगे।</div>
+      <div class="list-item"><strong>2. सहायता राशि:</strong> प्रत्येक चयनित परिवार को <strong>₹25,000</strong> की सहायता दी जाएगी (कुल वार्षिक सहायता राशि <strong>₹50,000</strong>)।</div>
+      <div class="list-item"><strong>3. राशन कार्ड पात्रता:</strong> केवल <strong>अन्त्योदय (AAY)</strong> एवं <strong>पात्र गृहस्थी (PHH)</strong> राशन कार्ड धारक पात्र परिवार ही शामिल होंगे।</div>
+      <div class="list-item"><strong>4. सत्यापन एवं लॉटरी:</strong> दस्तावेज़ देखकर पात्रता सत्यापित की जाएगी। एक वर्ष में एक ही परिवार को दोबारा चयनित नहीं किया जाएगा।</div>
+    </div>
+
+    <div class="card" style="border-color:#15803d;">
+      <div class="card-title" style="color:#15803d;">👧 बेटी की उम्र के अनुसार सहायता के नियम</div>
+      <div class="list-item">
+        <span class="badge badge-success">18 वर्ष या उससे अधिक आयु</span>
+        <p style="margin:6px 0 0;">यदि बेटी की उम्र 18 वर्ष या उससे अधिक है, तो कानूनी पात्रता और दस्तावेज़ सत्यापन के बाद <strong>शादी के लिए ₹25,000 की आर्थिक सहायता</strong> दी जाएगी।</p>
+      </div>
+      <div class="list-item">
+        <span class="badge badge-info">18 वर्ष से कम आयु (नाबालिग)</span>
+        <p style="margin:6px 0 0;">यदि बेटी की उम्र 18 वर्ष से कम है, तो उसके नाम पर <strong>₹25,000 की Fixed Deposit (FD)</strong> बनाई जाएगी। बैंक नियमानुसार अभिभावक को शामिल किया जाएगा।</p>
+        <p style="margin:6px 0 0;">• FD पर मिलने वाला पूरा ब्याज भी बेटी का ही होगा।<br>• <strong>18 वर्ष की उम्र पूरी होने पर</strong> बेटी को मूलधन और ब्याज प्राप्त होगा।<br>• यह पैसा शादी करने की शर्त से बंधा नहीं होगा।</p>
+      </div>
+      <div class="disclaimer-box" style="background:#fee2e2;border-color:#b91c1c;color:#7f1d1d;margin:10px 0 0;">
+        <strong>🚫 बाल विवाह निषेध नियम:</strong> किसी भी नाबालिग (18 वर्ष से कम उम्र की) बेटी की शादी के लिए कोई सहायता नहीं दी जाएगी।
+      </div>
+    </div>
+  `;
+}
+
+function renderWinners() {
+  return `
+    <div class="card">
+      <div class="card-title">🏆 चयनित परिवारों की सार्वजनिक सूची (${state.year})</div>
+      <p class="small-muted">गोपनीयता एवं सुरक्षा नियम के तहत सार्वजनिक सूची में किसी भी परिवार का राशन कार्ड नंबर, मोबाइल नंबर या बैंक/FD खाता विवरण नहीं दिखाया जाता है।</p>
+      ${state.publicWinners.length === 0 ? `
+        <div class="empty-state" style="margin-top:10px;">
+          <div style="font-size:26px;">⏳</div>
+          <strong>वर्ष ${state.year} की लॉटरी अभी घोषित नहीं हुई है।</strong>
+          <div class="small-muted" style="margin-top:4px;">दस्तावेज़ सत्यापन पूर्ण होने के बाद चयनित 2 परिवारों की सूची यहाँ प्रकाशित की जाएगी।</div>
+        </div>
+      ` : state.publicWinners.map((w, i) => `
+        <div class="card" style="background:#f0fdf4;border-color:#86efac;margin-top:10px;">
+          <div class="row-between">
+            <span class="badge badge-success">चयनित परिवार #${i+1}</span>
+            <strong>${w.serial}</strong>
+          </div>
+          <div style="margin-top:8px;font-size:15px;"><strong>मुखिया:</strong> ${w.headName}</div>
+          <div><strong>बेटी का नाम:</strong> ${w.daughterName} (ग्राम: ${w.village})</div>
+          <div style="margin-top:6px;"><span class="badge badge-info">${w.schemeLabel}</span></div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function renderNotices() {
+  return `
+    <div class="card">
+      <div class="card-title">📢 जरूरी सूचनाएं एवं अंतिम तिथि</div>
+      ${state.notices.map(n => `
+        <div class="list-item">
+          <div class="row-between">
+            <strong>${n.title}</strong>
+            <span class="badge badge-warn">${n.date}</span>
+          </div>
+          <p class="small-muted" style="margin:6px 0 0;color:#374151;">${n.body}</p>
+        </div>
+      `).join('')}
+    </div>
+
+    <div class="card">
+      <div class="card-title">📞 पहल से जुड़ने हेतु संपर्क सूत्र</div>
+      <p class="small-muted" style="margin-top:0;">यदि आप इस सेवा विचार से जुड़ना या अपना सहयोग देना चाहते हैं, तो नीचे दिए गए नंबर पर संपर्क करें:</p>
+      ${state.contacts.length === 0 ? `
+        <div class="empty-state">संपर्क विवरण जल्द ही जोड़े जाएंगे।</div>
+      ` : state.contacts.map(c => `
+        <div class="list-item row-between">
+          <div>
+            <strong>${c.name}</strong>
+            <div class="small-muted">${c.role}</div>
+          </div>
+          <a href="tel:${c.phone.replace(/\s+/g,'')}" class="btn btn-sm btn-primary" style="text-decoration:none;">📞 कॉल करें</a>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+// ADMIN & COLLABORATOR SCREENS
+function renderAdminDash() {
+  const total = state.families.length;
+  const verified = state.families.filter(f => f.status === 'VERIFIED').length;
+  const pending = state.families.filter(f => f.status === 'PENDING').length;
+
+  return `
+    <div class="card" style="background:#fff7ed;">
+      <div class="row-between">
+        <div>
+          <div class="small-muted">स्वागत है,</div>
+          <strong style="font-size:16px;color:var(--primary-dark);">${currentUser.name}</strong>
+        </div>
+        <span class="badge badge-success">${currentUser.role === 'ADMIN' ? 'मुख्य संयोजक (Admin)' : 'सहयोगी साथी'}</span>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:14px;">
+      <div class="stat-box">
+        <div class="stat-num">${total}</div>
+        <div class="stat-lbl">कुल पंजीकृत परिवार</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" style="color:var(--success);">${verified}</div>
+        <div class="stat-lbl">सत्यापित (लॉटरी पात्र)</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" style="color:#b45309;">${pending}</div>
+        <div class="stat-lbl">सत्यापन लंबित</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">₹${state.personalBudget.toLocaleString('en-IN')}</div>
+        <div class="stat-lbl">कुल व्यक्तिगत बजट</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📋 पंजीकृत परिवारों की सूची</div>
+      ${state.families.length === 0 ? `
+        <div class="empty-state">
+          <strong>अभी कोई परिवार पंजीकृत नहीं है।</strong><br>
+          <span class="small-muted">नीचे "📝 पंजीकरण" बटन दबाकर पहला परिवार (AM-${state.year}-001) जोड़ें।</span>
+        </div>
+      ` : state.families.map(f => {
+        const info = getSchemeLabelByDob(f.dob);
+        return `
+          <div class="list-item">
+            <div class="row-between">
+              <strong>${f.serial} — ${f.headName}</strong>
+              <span class="badge ${f.status === 'VERIFIED' ? 'badge-success' : f.status === 'REJECTED' ? 'badge-danger' : 'badge-warn'}">
+                ${f.status === 'VERIFIED' ? 'सत्यापित' : f.status === 'REJECTED' ? 'अस्वीकृत' : 'लंबित'}
+              </span>
+            </div>
+            <div class="small-muted" style="margin-top:4px;">
+              बेटी: <strong>${f.daughterName}</strong> (आयु: ${info.age} वर्ष) | ग्राम: ${f.village}<br>
+              राशन कार्ड: <strong>${f.rationCat}</strong> (${f.rationNo}) | मोबाइल: ${f.mobile || 'उपलब्ध नहीं'}<br>
+              योजना श्रेणी: <span style="color:var(--primary-dark);font-weight:700;">${info.short}</span>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
+              <button class="btn btn-sm btn-outline" onclick="openReceipt('${f.serial}')">🧾 रसीद प्रिंट</button>
+              <button class="btn btn-sm btn-outline" onclick="openEditFamily('${f.serial}')">✏️ सुधार करें</button>
+              ${f.status !== 'VERIFIED' ? `<button class="btn btn-sm btn-success" onclick="updateFamilyStatus('${f.serial}','VERIFIED')">✓ सत्यापित</button>` : ''}
+              ${f.status === 'PENDING' ? `<button class="btn btn-sm btn-danger" onclick="updateFamilyStatus('${f.serial}','REJECTED')">✕ अस्वीकृत</button>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `;
+}
+
+function updateFamilyStatus(serial, newStatus) {
+  const fam = state.families.find(f => f.serial === serial);
+  if (!fam) return;
+  fam.status = newStatus;
+  addLog(`परिवार ${serial} (${fam.headName}) की स्थिति "${newStatus}" की गई।`);
+  render();
+}
+
+function openEditFamily(serial) {
+  const f = state.families.find(x => x.serial === serial);
+  if (!f) return;
+  document.getElementById('editSerial').value = f.serial;
+  document.getElementById('editHead').value = f.headName;
+  document.getElementById('editDaughter').value = f.daughterName;
+  document.getElementById('editDob').value = f.dob;
+  document.getElementById('editVillage').value = f.village;
+  document.getElementById('editRationCat').value = f.rationCat;
+  document.getElementById('editRationNo').value = f.rationNo;
+  document.getElementById('editMobile').value = f.mobile || '';
+  document.getElementById('editStatus').value = f.status;
+  document.getElementById('editFamilyModal').classList.add('open');
+}
+
+function saveEditedFamily() {
+  const serial = document.getElementById('editSerial').value;
+  const f = state.families.find(x => x.serial === serial);
+  if (!f) return;
+
+  const headName = document.getElementById('editHead').value.trim();
+  const daughterName = document.getElementById('editDaughter').value.trim();
+  const dob = document.getElementById('editDob').value;
+  const village = document.getElementById('editVillage').value.trim();
+  const rationCat = document.getElementById('editRationCat').value;
+  const rationNo = document.getElementById('editRationNo').value.trim();
+  const mobile = document.getElementById('editMobile').value.trim();
+  const status = document.getElementById('editStatus').value;
+
+  if (!headName || !daughterName || !dob || !village || !rationNo) {
+    alert('कृपया सभी अनिवार्य (*) जानकारी भरें!');
+    return;
+  }
+
+  f.headName = headName;
+  f.daughterName = daughterName;
+  f.dob = dob;
+  f.village = village;
+  f.rationCat = rationCat;
+  f.rationNo = rationNo;
+  f.mobile = mobile;
+  f.status = status;
+
+  addLog(`परिवार ${serial} (${headName}) के विवरण में संशोधन किया गया।`);
+  closeModal('editFamilyModal');
+  render();
+}
+
+function renderAdminReg() {
+  const nextSerial = `AM-${state.year}-${String(state.lastSeq + 1).padStart(3, '0')}`;
+  return `
+    <div class="card">
+      <div class="card-title">
+        <span>📝 नया परिवार पंजीकरण</span>
+        <span class="badge badge-info">${nextSerial}</span>
+      </div>
+      <p class="small-muted">पंजीकरण दस्तावेज़ जाँच के बाद किया जाएगा। Aadhaar नंबर अनावश्यक रूप से नहीं लिया जाता है।</p>
+
+      <label>परिवार के मुखिया का नाम *</label>
+      <input type="text" id="regHead" placeholder="मुखिया का पूरा नाम">
+
+      <label>बेटी का नाम *</label>
+      <input type="text" id="regDaughter" placeholder="बेटी का पूरा नाम">
+
+      <label>बेटी की जन्मतिथि *</label>
+      <input type="date" id="regDob" onchange="previewAgeRule()">
+      <div id="ageRulePreview" class="disclaimer-box hidden" style="margin-top:8px;"></div>
+
+      <label>गांव का नाम *</label>
+      <input type="text" id="regVillage" value="अमरपुर">
+
+      <label>राशन कार्ड श्रेणी *</label>
+      <select id="regRationCat">
+        <option value="AAY">अन्त्योदय (AAY)</option>
+        <option value="PHH">पात्र गृहस्थी (PHH)</option>
+      </select>
+
+      <label>राशन कार्ड संख्या (केवल आंतरिक रिकॉर्ड हेतु) *</label>
+      <input type="text" id="regRationNo" placeholder="राशन कार्ड नंबर दर्ज करें">
+
+      <label>परिवार का मोबाइल नंबर (यदि उपलब्ध हो)</label>
+      <input type="tel" id="regMobile" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर">
+
+      <label>सत्यापन की स्थिति *</label>
+      <select id="regStatus">
+        <option value="VERIFIED">दस्तावेज़ सत्यापित (VERIFIED)</option>
+        <option value="PENDING">सत्यापन लंबित (PENDING)</option>
+      </select>
+
+      <button class="btn btn-primary" onclick="submitRegistration()">✓ पंजीकरण सुरक्षित करें व रसीद देखें</button>
+    </div>
+  `;
+}
+
+function previewAgeRule() {
+  const dob = document.getElementById('regDob').value;
+  const box = document.getElementById('ageRulePreview');
+  if (!dob) { box.classList.add('hidden'); return; }
+  const info = getSchemeLabelByDob(dob);
+  box.classList.remove('hidden');
+  box.innerHTML = `<strong>स्वतः पात्रता जाँच:</strong> ${info.detail}`;
+}
+
+function submitRegistration() {
+  const headName = document.getElementById('regHead').value.trim();
+  const daughterName = document.getElementById('regDaughter').value.trim();
+  const dob = document.getElementById('regDob').value;
+  const village = document.getElementById('regVillage').value.trim();
+  const rationCat = document.getElementById('regRationCat').value;
+  const rationNo = document.getElementById('regRationNo').value.trim();
+  const mobile = document.getElementById('regMobile').value.trim();
+  const status = document.getElementById('regStatus').value;
+
+  if (!headName || !daughterName || !dob || !village || !rationNo) {
+    alert('कृपया सभी अनिवार्य (*) जानकारी भरें!');
+    return;
+  }
+
+  state.lastSeq += 1;
+  const serial = `AM-${state.year}-${String(state.lastSeq).padStart(3, '0')}`;
+  const regDate = new Date().toISOString().slice(0,10);
+
+  state.families.unshift({
+    serial, headName, daughterName, dob, village, rationCat, rationNo, mobile, status, regDate, selected: false
+  });
+  addLog(`नया परिवार पंजीकृत किया गया: ${serial} (${headName} / बेटी: ${daughterName})`);
+  render();
+  openReceipt(serial);
+}
+
+function openReceipt(serial) {
+  const f = state.families.find(x => x.serial === serial);
+  if (!f) return;
+  const info = getSchemeLabelByDob(f.dob);
+  document.getElementById('printArea').innerHTML = `
+    <div class="receipt-paper">
+      <div class="receipt-header">
+        <div style="font-size:18px;font-weight:800;color:#9a3412;">🚩 अमरपुर सेवा परिवार</div>
+        <div style="font-size:12px;font-weight:700;color:#b45309;">भक्ति • सेवा • सहयोग</div>
+        <div style="font-size:11px;color:#4b5563;">ग्राम अमरपुर, तहसील रानीगंज, जनपद प्रतापगढ़ (उ.प्र.)</div>
+        <div style="margin-top:8px;background:#ffedd5;padding:5px;border-radius:6px;font-weight:800;font-size:15px;color:#9a3412;">
+          पंजीकरण क्रमांक (Serial No): ${f.serial}
+        </div>
+      </div>
+      <table class="receipt-table">
+        <tr><td>पंजीकरण तिथि:</td><td>${f.regDate}</td></tr>
+        <tr><td>परिवार के मुखिया:</td><td>${f.headName}</td></tr>
+        <tr><td>बेटी का नाम:</td><td>${f.daughterName}</td></tr>
+        <tr><td>जन्मतिथि व आयु:</td><td>${f.dob} (${info.age} वर्ष)</td></tr>
+        <tr><td>ग्राम:</td><td>${f.village}</td></tr>
+        <tr><td>राशन कार्ड श्रेणी:</td><td>${f.rationCat === 'AAY' ? 'अन्त्योदय (AAY)' : 'पात्र गृहस्थी (PHH)'}</td></tr>
+        <tr><td>मोबाइल नंबर:</td><td>${f.mobile || 'उपलब्ध नहीं'}</td></tr>
+        <tr><td>सत्यापन स्थिति:</td><td>${f.status === 'VERIFIED' ? 'सत्यापित (VERIFIED)' : 'सत्यापन लंबित'}</td></tr>
+        <tr><td>निर्धारित सहायता:</td><td>${info.short}</td></tr>
+      </table>
+      <div style="margin-top:14px;font-size:11px;color:#4b5563;">
+        नोट: यह एक निजी सामाजिक सेवा पहल है। दस्तावेज़ सत्यापन के बाद चयन पारदर्शी लॉटरी प्रणाली से किया जाएगा।
+      </div>
+      <div style="margin-top:22px;display:flex;justify-content:space-between;font-size:12px;font-weight:700;">
+        <span>हस्ताक्षर (मुखिया/अभिभावक)</span>
+        <span>हस्ताक्षर (अमरपुर सेवा परिवार)</span>
+      </div>
+    </div>
+  `;
+  document.getElementById('receiptModal').classList.add('open');
+}
+
+function renderAdminLottery() {
+  const eligible = state.families.filter(f => f.status === 'VERIFIED' && !f.selected);
+  return `
+    <div class="card">
+      <div class="card-title">🎲 पारदर्शी लॉटरी प्रणाली (${state.year})</div>
+      <p class="small-muted">
+        • कुल सत्यापित पात्र परिवार: <strong>${eligible.length}</strong><br>
+        • एक बार में <strong>2 अलग-अलग परिवार</strong> चुने जाएंगे (प्रत्येक को ₹25,000 सहायता)।<br>
+        • लॉटरी की तारीख, समय और Audit Log स्वतः सुरक्षित रहेगा।
+      </p>
+
+      ${!state.lottery ? `
+        ${eligible.length === 0 ? `
+          <div class="empty-state">लॉटरी चलाने के लिए कम से कम 2 सत्यापित परिवार पंजीकृत करें।</div>
+        ` : `
+          <div class="card" style="background:#fff7ed;">
+            <strong>लॉटरी में शामिल पात्र परिवार:</strong>
+            ${eligible.map(e => `<div class="small-muted" style="margin-top:4px;">• <strong>${e.serial}</strong> — ${e.headName} (बेटी: ${e.daughterName})</div>`).join('')}
+          </div>
+          <button class="btn btn-primary" onclick="runTransparentLottery()">🎲 पारदर्शी लॉटरी प्रारंभ करें</button>
+        `}
+      ` : `
+        <div class="card" style="background:#f0fdf4;border-color:#15803d;">
+          <div class="row-between">
+            <strong style="color:#15803d;">✅ लॉटरी संपन्न हो चुकी है</strong>
+            <span class="badge badge-success">${state.lottery.timestamp}</span>
+          </div>
+          <div class="small-muted">संचालक: ${state.lottery.by}</div>
+          ${state.lottery.winners.map((w, idx) => `
+            <div style="margin-top:10px;padding:10px;background:white;border-radius:8px;border:1px solid #bbf7d0;">
+              <strong>विजेता #${idx+1}: ${w.serial} — ${w.headName}</strong><br>
+              <span class="small-muted">बेटी: ${w.daughterName} | ${w.schemeLabel}</span>
+            </div>
+          `).join('')}
+
+          <button class="btn btn-success" onclick="publishLotteryToPublic()">
+            📢 चयनित सूची आम ग्रामीणों के लिए प्रकाशित करें
+          </button>
+
+          ${currentUser.role === 'ADMIN' ? `
+            <button class="btn btn-outline" onclick="modifyLotteryResult()">
+              ✏️ परिणाम में संशोधन करें (केवल मुख्य संयोजक — कारण अनिवार्य)
+            </button>
+          ` : ''}
+        </div>
+      `}
+    </div>
+  `;
+}
+
+function runTransparentLottery() {
+  const eligible = state.families.filter(f => f.status === 'VERIFIED' && !f.selected);
+  if (eligible.length < 2) {
+    alert('लॉटरी चलाने के लिए कम से कम 2 सत्यापित पात्र परिवार होने आवश्यक हैं!');
+    return;
+  }
+  if (!confirm(`कुल ${eligible.length} सत्यापित परिवारों में से 2 परिवारों का पारदर्शी चयन किया जाएगा। क्या आप आगे बढ़ना चाहते हैं?`)) return;
+
+  const pool = [...eligible];
+  for (let i = pool.length - 1; i > 0; i--) {
+    const arr = new Uint32Array(1);
+    window.crypto.getRandomValues(arr);
+    const j = arr[0] % (i + 1);
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+
+  const chosen = pool.slice(0, 2).map(f => {
+    f.selected = true;
+    const info = getSchemeLabelByDob(f.dob);
+    return {
+      serial: f.serial,
+      headName: f.headName,
+      daughterName: f.daughterName,
+      village: f.village,
+      dob: f.dob,
+      isAdult: info.isAdult,
+      schemeLabel: info.short
+    };
+  });
+
+  const now = new Date();
+  const timestamp = now.toISOString().slice(0,10) + ' ' + now.toTimeString().slice(0,5);
+  state.lottery = {
+    timestamp,
+    by: currentUser.name,
+    winners: chosen
+  };
+  addLog(`पारदर्शी लॉटरी चलाई गई। चयनित परिवार: ${chosen[0].serial} और ${chosen[1].serial}`);
+  render();
+}
+
+function publishLotteryToPublic() {
+  if (!state.lottery) return;
+  state.publicWinners = [...state.lottery.winners];
+  addLog('लॉटरी परिणाम को आम ग्रामीणों की सार्वजनिक सूची में प्रकाशित किया गया।');
+  alert('चयनित परिवारों की सूची सफलतापूर्वक सार्वजनिक कर दी गई है!');
+  render();
+}
+
+function modifyLotteryResult() {
+  if (currentUser.role !== 'ADMIN') return;
+  const reason = prompt('परिणाम में संशोधन का स्पष्ट कारण दर्ज करें (यह Audit Log में स्थायी रूप से दर्ज होगा):');
+  if (!reason || reason.trim().length < 5) {
+    alert('संशोधन के लिए वैध कारण लिखना अनिवार्य है!');
+    return;
+  }
+  state.families.forEach(f => f.selected = false);
+  state.lottery = null;
+  state.publicWinners = [];
+  addLog(`मुख्य संयोजक द्वारा लॉटरी परिणाम रीसेट/संशोधित किया गया। कारण: ${reason.trim()}`);
+  alert('लॉटरी परिणाम रीसेट किया गया और कारण Audit Log में दर्ज हो गया है।');
+  render();
+}
+
+function renderAdminManage() {
+  const tabs = [
+    { id: 'sevadars', label: '🤝 सहयोगी/सेवादार' },
+    { id: 'finance', label: '💰 कोष एवं FD' },
+    { id: 'members', label: '🔐 ऐप सहयोगी लॉगिन' },
+    { id: 'notices_mgr', label: '📢 सूचना/संपर्क' },
+    { id: 'audit', label: '🛡️ Audit Log' }
+  ];
+
+  let inner = '';
+  if (adminSubTab === 'sevadars') {
+    inner = `
+      <div class="card" style="border-color:#15803d;">
+        <div class="card-title" style="color:#15803d;">🤝 विचार से जुड़ने वाले सहयोगी का नाम लिखें</div>
+        <p class="small-muted" style="margin-top:0;">जो भी साथी इस विचार से जुड़ना या अपना सेवा-सहयोग देना चाहते हैं, उनका नाम और सहयोग विवरण यहाँ जोड़ें—यह सार्वजनिक रूप से दिखेगा।</p>
+        <label>सहयोगी / सेवादार का नाम *</label>
+        <input type="text" id="newSevName" placeholder="उदा. संतोष कुमार मिश्र">
+        <label>सहयोग का प्रकार / सेवा जिम्मेदारी *</label>
+        <input type="text" id="newSevDuty" placeholder="जैसे: विचार से जुड़े सहयोगी / भंडारा व्यवस्था सहयोग">
+        <button class="btn btn-primary" onclick="addSevadar()">+ सहयोग में नाम जोड़ें</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📋 वर्तमान सहयोगी एवं सेवादार सूची</div>
+        ${state.sevadars.length === 0 ? `<div class="empty-state">अभी कोई सहयोगी नाम नहीं जुड़ा है।</div>` : state.sevadars.map(s => `
+          <div class="list-item row-between">
+            <div>
+              <strong>${s.name}</strong>
+              <div class="small-muted">${s.duty}</div>
+            </div>
+            <button class="btn btn-sm btn-danger" onclick="removeSevadar('${s.id}')">हटाएं</button>
+          </div>
+        `).join('')}
+      </div>
+
+      <div class="card">
+        <div class="card-title">🚩 कार्यक्रम तिथि व स्थान सुधारें</div>
+        <label>कार्यक्रम की तारीख व समय</label>
+        <input type="text" id="evDateInput" value="${state.event.date}">
+        <label>कार्यक्रम स्थल</label>
+        <input type="text" id="evVenueInput" value="${state.event.venue}">
+        <button class="btn btn-outline" onclick="saveEventDetails()">✓ कार्यक्रम विवरण अपडेट करें</button>
+      </div>
+    `;
+  } else if (adminSubTab === 'finance') {
+    const totalSpent = state.finance.reduce((acc, x) => acc + Number(x.amount || 0), 0);
+    const remaining = state.personalBudget - totalSpent;
+    inner = `
+      <div class="grid-2" style="margin-bottom:12px;">
+        <div class="stat-box">
+          <div class="stat-num">₹${state.personalBudget.toLocaleString('en-IN')}</div>
+          <div class="stat-lbl">कुल व्यक्तिगत बजट</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" style="color:var(--success);">₹${remaining.toLocaleString('en-IN')}</div>
+          <div class="stat-lbl">शेष उपलब्ध राशि</div>
+        </div>
+      </div>
+
+      ${currentUser.role === 'ADMIN' ? `
+        <button class="btn btn-outline" style="margin-top:0;margin-bottom:12px;" onclick="updateTotalBudget()">✏️ कुल व्यक्तिगत बजट संशोधित करें</button>
+        <div class="card">
+          <div class="card-title">➕ नया भुगतान / FD / खर्च दर्ज करें</div>
+          <label>प्रकार चुनें</label>
+          <select id="finType" onchange="toggleFdFields()">
+            <option value="MARRIAGE_AID">विवाह आर्थिक सहायता भुगतान (₹25,000)</option>
+            <option value="MINOR_FD">नाबालिग बेटी के नाम Fixed Deposit — FD (₹25,000)</option>
+            <option value="EVENT_EXPENSE">धार्मिक / सामाजिक कार्यक्रम खर्च</option>
+          </select>
+          <label>संबंधित परिवार Serial No (यदि लागू हो)</label>
+          <input type="text" id="finSerial" placeholder="उदा. AM-2027-001">
+          <label>विवरण / लाभार्थी का नाम *</label>
+          <input type="text" id="finTitle" placeholder="विवरण लिखें">
+          <label>राशि (₹) *</label>
+          <input type="number" id="finAmount" value="25000">
+          <div id="fdFieldsBox" class="hidden" style="background:#eff6ff;padding:10px;border-radius:10px;margin-top:8px;">
+            <strong>🏦 Fixed Deposit (FD) विवरण:</strong>
+            <label>बैंक का नाम व FD रसीद नंबर</label>
+            <input type="text" id="fdBank" placeholder="बैंक का नाम व FD नंबर">
+            <label>FD शुरू होने की तारीख</label>
+            <input type="date" id="fdStart">
+            <label>FD Maturity Date (18 वर्ष पूर्ण होने की तिथि)</label>
+            <input type="date" id="fdMaturity">
+          </div>
+          <button class="btn btn-primary" onclick="addFinanceEntry()">✓ वित्तीय रिकॉर्ड जोड़ें</button>
+        </div>
+      ` : '<div class="disclaimer-box">वित्तीय एंट्री जोड़ने का अधिकार केवल मुख्य संयोजक (Admin) के पास है।</div>'}
+
+      <div class="card">
+        <div class="card-title">📒 वित्तीय एवं FD लेजर (केवल आंतरिक उपयोग हेतु)</div>
+        ${state.finance.length === 0 ? `<div class="empty-state">अभी कोई वित्तीय लेनदेन दर्ज नहीं है।</div>` : state.finance.map(tx => `
+          <div class="list-item">
+            <div class="row-between">
+              <strong>${tx.title}</strong>
+              <strong style="color:var(--primary-dark);">₹${Number(tx.amount).toLocaleString('en-IN')}</strong>
+            </div>
+            <div class="small-muted">दिनांक: ${tx.date} | सीरियल: ${tx.serial} | स्थिति: ${tx.status}</div>
+            ${tx.fdInfo ? `<div class="badge badge-info" style="margin-top:4px;">FD: ${tx.fdInfo.bank} | आरंभ: ${tx.fdInfo.start} | Maturity: ${tx.fdInfo.maturity}</div>` : ''}
+          </div>
+        `).join('')}
+        <button class="btn btn-outline" onclick="exportBackupJson()">⬇️ पूरा डेटा बैकअप डाउनलोड करें (Backup File)</button>
+        <label style="margin-top:12px;">बैकअप फाइल से डेटा वापस लाएं (Restore):</label>
+        <input type="file" accept=".json" onchange="importBackupJson(event)">
+      </div>
+    `;
+  } else if (adminSubTab === 'members') {
+    inner = `
+      <div class="card">
+        <div class="card-title">🔐 ऐप संचालन हेतु सहयोगी जोड़ें</div>
+        <p class="small-muted" style="margin-top:0;">यदि आपका कोई विश्वसनीय साथी ऐप में परिवार पंजीकरण या सत्यापन में हाथ बंटाना चाहता है, तो आप उन्हें यहाँ लॉगिन अधिकार दे सकते हैं:</p>
+        ${currentUser.role === 'ADMIN' ? `
+          <label>सहयोगी साथी का नाम *</label>
+          <input type="text" id="memName" placeholder="पूरा नाम">
+          <label>मोबाइल नंबर (10 अंक) *</label>
+          <input type="tel" id="memPhone" maxlength="10" placeholder="10 अंकों का नंबर">
+          <label>4-अंकीय लॉगिन PIN *</label>
+          <input type="text" id="memPin" maxlength="4" inputmode="numeric" placeholder="4 अंकों का PIN">
+          <label>अधिकार स्तर (Role)</label>
+          <select id="memRole">
+            <option value="MEMBER">सहयोगी साथी (पंजीकरण व सत्यापन)</option>
+            <option value="ADMIN">मुख्य संयोजक Admin (पूर्ण अधिकार)</option>
+          </select>
+          <button class="btn btn-primary" onclick="addMember()">+ ऐप सहयोगी जोड़ें</button>
+        ` : '<div class="disclaimer-box">नए सहयोगी जोड़ने या हटाने का अधिकार केवल मुख्य संयोजक के पास है।</div>'}
+      </div>
+      <div class="card">
+        <div class="card-title">अधिकृत संचालकों की सूची</div>
+        ${state.members.map(m => `
+          <div class="list-item row-between">
+            <div>
+              <strong>${m.name}</strong>
+              <div class="small-muted">मोबाइल: ${m.phone} | Role: ${m.role === 'ADMIN' ? 'मुख्य संयोजक' : 'सहयोगी'}</div>
+            </div>
+            ${currentUser.role === 'ADMIN' && m.phone !== currentUser.phone ? `
+              <button class="btn btn-sm btn-danger" onclick="toggleMember('${m.id}')">${m.active ? 'हटाएं' : 'सक्रिय करें'}</button>
+            ` : '<span class="badge badge-success">सक्रिय</span>'}
+          </div>
+        `).join('')}
+      </div>
+    `;
+  } else if (adminSubTab === 'notices_mgr') {
+    inner = `
+      <div class="card">
+        <div class="card-title">📢 नई सार्वजनिक सूचना प्रकाशित करें</div>
+        <label>सूचना का शीर्षक *</label>
+        <input type="text" id="notTitle" placeholder="जैसे: सत्यापन की अंतिम तिथि या विशेष सूचना">
+        <label>सूचना का विवरण *</label>
+        <textarea id="notBody" rows="3" placeholder="ग्रामीणों के लिए संदेश लिखें..."></textarea>
+        <button class="btn btn-primary" onclick="addNotice()">📢 सूचना प्रकाशित करें</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📞 संपर्क सूत्र जोड़ें</div>
+        <label>संपर्क व्यक्ति का नाम *</label>
+        <input type="text" id="conName" placeholder="पूरा नाम">
+        <label>परिचय / भूमिका *</label>
+        <input type="text" id="conRole" placeholder="जैसे: सहयोगी, अमरपुर सेवा परिवार">
+        <label>मोबाइल नंबर *</label>
+        <input type="tel" id="conPhone" maxlength="10" placeholder="10 अंकों का नंबर">
+        <button class="btn btn-outline" onclick="addContact()">+ संपर्क नंबर जोड़ें</button>
+      </div>
+    `;
+  } else if (adminSubTab === 'audit') {
+    inner = `
+      <div class="card">
+        <div class="card-title">🛡️ सुरक्षा Audit Logs (अपरिवर्तनीय रिकॉर्ड)</div>
+        ${state.auditLogs.map(l => `
+          <div class="list-item">
+            <div class="small-muted"><strong>${l.time}</strong> — ${l.actor}</div>
+            <div style="font-size:13.5px;">${l.action}</div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  return `
+    <div class="subtabs">
+      ${tabs.map(t => `<button class="subtab ${adminSubTab === t.id ? 'active' : ''}" onclick="switchAdminSub('${t.id}')">${t.label}</button>`).join('')}
+    </div>
+    ${inner}
+  `;
+}
+
+function switchAdminSub(id) { adminSubTab = id; render(); }
+
+function updateTotalBudget() {
+  const val = prompt('नया कुल व्यक्तिगत बजट (₹) दर्ज करें:', state.personalBudget);
+  if (val === null) return;
+  const num = Number(val);
+  if (isNaN(num) || num < 0) { alert('कृपया सही राशि दर्ज करें!'); return; }
+  state.personalBudget = num;
+  addLog(`कुल व्यक्तिगत बजट संशोधित कर ₹${num} किया गया।`);
+  render();
+}
+
+function toggleFdFields() {
+  const val = document.getElementById('finType').value;
+  const box = document.getElementById('fdFieldsBox');
+  if (val === 'MINOR_FD') box.classList.remove('hidden');
+  else box.classList.add('hidden');
+}
+
+function addFinanceEntry() {
+  const type = document.getElementById('finType').value;
+  const serial = document.getElementById('finSerial').value.trim() || '-';
+  const title = document.getElementById('finTitle').value.trim();
+  const amount = Number(document.getElementById('finAmount').value);
+  if (!title || !amount) { alert('कृपया विवरण और राशि भरें!'); return; }
+
+  let fdInfo = null;
+  if (type === 'MINOR_FD') {
+    fdInfo = {
+      bank: document.getElementById('fdBank').value.trim() || 'बैंक विवरण दर्ज',
+      start: document.getElementById('fdStart').value || new Date().toISOString().slice(0,10),
+      maturity: document.getElementById('fdMaturity').value || '18 वर्ष पूर्ण होने पर'
+    };
+  }
+  state.finance.unshift({
+    id: 'TXN-' + Date.now(),
+    type, title, amount,
+    date: new Date().toISOString().slice(0,10),
+    status: 'COMPLETED',
+    serial, fdInfo
+  });
+  addLog(`वित्तीय एंट्री जोड़ी गई: ${title} (₹${amount})`);
+  render();
+}
+
+function saveEventDetails() {
+  const dt = document.getElementById('evDateInput').value.trim();
+  const vn = document.getElementById('evVenueInput').value.trim();
+  if (!dt || !vn) { alert('तारीख और स्थान खाली न छोड़ें!'); return; }
+  state.event.date = dt;
+  state.event.venue = vn;
+  addLog('कार्यक्रम की तारीख और स्थान अपडेट किया गया।');
+  alert('कार्यक्रम विवरण सुरक्षित हो गया!');
+  render();
+}
+
+function addSevadar() {
+  const name = document.getElementById('newSevName').value.trim();
+  const duty = document.getElementById('newSevDuty').value.trim();
+  if (!name || !duty) { alert('कृपया सहयोगी का नाम और सहयोग विवरण लिखें!'); return; }
+  state.sevadars.push({ id: 'S' + Date.now(), name, duty });
+  addLog(`सहयोग सूची में नया नाम जोड़ा गया: ${name} (${duty})`);
+  render();
+}
+
+function removeSevadar(id) {
+  state.sevadars = state.sevadars.filter(s => s.id !== id);
+  addLog('सहयोग सूची से एक नाम हटाया गया।');
+  render();
+}
+
+function addMember() {
+  const name = document.getElementById('memName').value.trim();
+  const phone = document.getElementById('memPhone').value.trim();
+  const pin = document.getElementById('memPin').value.trim();
+  const role = document.getElementById('memRole').value;
+  if (!name || phone.length !== 10 || pin.length !== 4) { alert('सही नाम, 10 अंकों का नंबर और 4 अंकों का PIN लिखें!'); return; }
+  state.members.push({ id: 'M' + Date.now(), name, phone, pin, role, active: true });
+  addLog(`नया ऐप सहयोगी जोड़ा गया: ${name}`);
+  render();
+}
+
+function toggleMember(id) {
+  const m = state.members.find(x => x.id === id);
+  if (m) {
+    m.active = !m.active;
+    addLog(`सहयोगी ${m.name} की स्थिति बदली गई: ${m.active ? 'सक्रिय' : 'निष्क्रिय'}`);
+    render();
+  }
+}
+
+function addNotice() {
+  const title = document.getElementById('notTitle').value.trim();
+  const body = document.getElementById('notBody').value.trim();
+  if (!title || !body) { alert('शीर्षक और विवरण लिखें!'); return; }
+  state.notices.unshift({
+    id: 'N' + Date.now(),
+    title,
+    date: new Date().toISOString().slice(0,10),
+    body
+  });
+  addLog(`नई सार्वजनिक सूचना प्रकाशित की गई: ${title}`);
+  alert('सूचना प्रकाशित हो गई है!');
+  render();
+}
+
+function addContact() {
+  const name = document.getElementById('conName').value.trim();
+  const role = document.getElementById('conRole').value.trim();
+  const phone = document.getElementById('conPhone').value.trim();
+  if (!name || !role || phone.length !== 10) { alert('कृपया सही नाम, परिचय और 10 अंकों का नंबर लिखें!'); return; }
+  state.contacts.push({ name, role, phone });
+  addLog(`नया संपर्क नंबर जोड़ा गया: ${name}`);
+  alert('संपर्क नंबर जुड़ गया!');
+  render();
+}
+
+function exportBackupJson() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `Amarpur_Seva_Parivar_Backup_${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+}
+
+function importBackupJson(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const parsed = JSON.parse(e.target.result);
+      if (parsed && Array.isArray(parsed.families)) {
+        state = parsed;
+        saveState();
+        alert('बैकअप सफलतापूर्वक वापस लोड हो गया!');
+        render();
+      } else {
+        alert('अमान्य बैकअप फाइल!');
+      }
+    } catch (err) {
+      alert('बैकअप फाइल पढ़ने में त्रुटि हुई!');
+    }
+  };
+  reader.readAsText(file);
+}
+
+function render() {
+  renderNav();
+  const main = document.getElementById('appMain');
+  if (activeTab === 'home') main.innerHTML = renderHome();
+  else if (activeTab === 'event') main.innerHTML = renderEvent();
+  else if (activeTab === 'rules') main.innerHTML = renderRules();
+  else if (activeTab === 'winners') main.innerHTML = renderWinners();
+  else if (activeTab === 'notices') main.innerHTML = renderNotices();
+  else if (activeTab === 'admin_dash' && currentUser) main.innerHTML = renderAdminDash();
+  else if (activeTab === 'admin_reg' && currentUser) main.innerHTML = renderAdminReg();
+  else if (activeTab === 'admin_lottery' && currentUser) main.innerHTML = renderAdminLottery();
+  else if (activeTab === 'admin_manage' && currentUser) main.innerHTML = renderAdminManage();
+  else main.innerHTML = renderHome();
+}
+
+render();
+</script>
+</body>
+</html>
