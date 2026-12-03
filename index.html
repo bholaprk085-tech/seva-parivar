@@ -368,7 +368,12 @@ const CLEAN_DEFAULT_DATA = {
       'यह एक निजी सामाजिक व धार्मिक सेवा पहल है। जो भी साथी इस विचार से जुड़ना या अपना सेवा-सहयोग देना चाहते हैं, उनका नाम सहयोगी सूची में सम्मान सहित जोड़ा जाएगा।'
     ]
   },
-  sevadars: [],
+  sevadars: [
+    { id: 'S1', name: 'श्री राजदेव पाण्डेय', duty: 'सुंदरकांड एवं पूजा व्यवस्था सहयोग' },
+    { id: 'S2', name: 'श्री आशुतोष पाण्डेय', duty: 'भंडारा एवं प्रसाद व्यवस्था सहयोग' },
+    { id: 'S3', name: 'श्री सूर्यनारायण सिंह', duty: 'पात्र परिवार पहचान एवं सत्यापन सहयोग' },
+    { id: 'S4', name: 'श्री श्यामलाल यादव', duty: 'अतिथि एवं ग्रामीण स्वागत सहयोग' }
+  ],
   notices: [
     {
       id: 'N1',
@@ -384,6 +389,10 @@ const CLEAN_DEFAULT_DATA = {
 };
 
 let state = JSON.parse(localStorage.getItem('amarpur_seva_db_v3')) || CLEAN_DEFAULT_DATA;
+if (!state.sevadars || state.sevadars.length === 0) {
+  state.sevadars = [...CLEAN_DEFAULT_DATA.sevadars];
+  localStorage.setItem('amarpur_seva_db_v3', JSON.stringify(state));
+}
 let currentUser = JSON.parse(sessionStorage.getItem('amarpur_current_user_v3')) || null;
 let activeTab = currentUser ? 'admin_dash' : 'home';
 let adminSubTab = 'finance';
